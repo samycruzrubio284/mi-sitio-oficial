@@ -1,0 +1,159 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import boutique from "../assets/citas-boutique.jpg";
+import asesoria from "../assets/citas-asesoria.jpg";
+---
+
+<Layout
+  title="Citas Privadas & Boutiques | ÉMERAUDE & CO."
+  description="Solicite información para una experiencia de asesoría personalizada."
+>
+  <section class="appointment-hero">
+    <div>
+      <p class="eyebrow">UNA EXPERIENCIA PERSONAL</p>
+      <h1 class="mt-4 font-titulos text-5xl sm:text-6xl">
+        Citas privadas <span class="text-acento">&amp; Boutiques.</span>
+      </h1>
+      <p class="mt-5 max-w-xl font-cuerpo text-lg leading-relaxed text-texto-suave">
+        Cada elección tiene una historia. Cuéntenos qué está buscando y preparemos una experiencia
+        de asesoría pensada para usted.
+      </p>
+    </div>
+    <Image
+      src={boutique}
+      alt="Espacio elegante de atención personalizada"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+  <section class="px-4 py-16 sm:px-6 md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-[.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow">ESTAMOS PARA ACOMPAÑARLE</p>
+        <h2 class="mt-3 font-titulos text-3xl">Hablemos de esa pieza especial.</h2>
+        <p class="mt-5 font-cuerpo text-lg leading-relaxed text-texto-suave">
+          Complete el formulario y déjenos sus preferencias. Este formulario es una demostración de
+          interfaz; para recibir solicitudes reales será necesario conectarlo a un correo o servicio
+          de formularios autorizado por la marca.
+        </p>
+        <Image
+          class="mt-8 aspect-[4/3] w-full object-cover"
+          src={asesoria}
+          alt="Asesoría de joyería en un espacio privado"
+          loading="lazy"
+        />
+      </div>
+      <form id="form-cita" class="appointment-form" novalidate>
+        <h2 class="font-titulos text-2xl">Solicitar una cita</h2>
+        <p class="mt-2 font-cuerpo text-sm text-texto-suave">
+          Los campos marcados con * son obligatorios.
+        </p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="nombre">Nombre completo *</label>
+            <input
+              class="form-control"
+              id="nombre"
+              name="nombre"
+              autocomplete="name"
+              required
+              minlength="2"
+            />
+          </div>
+          <div>
+            <label for="correo">Correo electrónico *</label>
+            <input
+              class="form-control"
+              id="correo"
+              name="correo"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div>
+            <label for="telefono">Teléfono (opcional)</label>
+            <input
+              class="form-control"
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+            />
+          </div>
+          <div>
+            <label for="fecha">Fecha preferida *</label>
+            <input class="form-control" id="fecha" name="fecha" type="date" required />
+          </div>
+          <div>
+            <label for="motivo">Motivo de la consulta *</label>
+            <select class="form-control" id="motivo" name="motivo" required>
+              <option value="">Seleccione una opción</option>
+              <option>Conocer una colección</option>
+              <option>Consultar una pieza</option>
+              <option>Diseño personalizado</option>
+              <option>Información general</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="mensaje">Cuéntenos un poco más</label>
+            <textarea
+              class="form-control"
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="La pieza que le interesa, ocasión especial o preferencias..."
+            ></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="flex items-start gap-3 font-cuerpo text-sm">
+              <input class="mt-1" type="checkbox" id="privacidad" required />
+              <span>
+                Confirmo que los datos ingresados se utilizarán únicamente para gestionar esta
+                solicitud de demostración. *
+              </span>
+            </label>
+          </div>
+        </div>
+        <button class="button-primary mt-7" type="submit">
+          Validar solicitud
+        </button>
+        <p
+          id="estado-formulario"
+          class="mt-4 font-cuerpo text-sm"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </div>
+  </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#form-cita");
+    const estado = document.querySelector<HTMLElement>("#estado-formulario");
+    const fecha = document.querySelector<HTMLInputElement>("#fecha");
+    if (fecha) {
+      const hoy = new Date();
+      fecha.min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const pieza = params.get("pieza");
+    const motivo = document.querySelector<HTMLSelectElement>("#motivo");
+    const mensaje = document.querySelector<HTMLTextAreaElement>("#mensaje");
+    if (pieza && mensaje) {
+      mensaje.value = `Me interesa recibir información sobre la pieza: ${pieza}.`;
+      if (motivo) motivo.value = "Consultar una pieza";
+    }
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) {
+        if (estado) estado.textContent = "Revise los campos obligatorios antes de continuar.";
+        return;
+      }
+      if (estado)
+        estado.textContent =
+          "Formulario validado correctamente. Esta demostración todavía no envía los datos: falta conectar un canal oficial de recepción.";
+      form.reset();
+    });
+  </script>
+</Layout>

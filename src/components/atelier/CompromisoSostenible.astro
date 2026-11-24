@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import detalleGema from "../../assets/atelier-detalle-gema.jpg";
+const principios = [
+  {
+    n: "01",
+    titulo: "Origen consciente",
+    descripcion:
+      "La procedencia de los materiales importa. La información sobre su origen debe ser clara y verificable.",
+  },
+  {
+    n: "02",
+    titulo: "Oficio y cuidado",
+    descripcion:
+      "El trabajo artesanal valora la precisión, el conocimiento y el cuidado en cada etapa del proceso.",
+  },
+  {
+    n: "03",
+    titulo: "Autenticidad",
+    descripcion:
+      "La documentación gemológica y las características de cada pieza ayudan a tomar decisiones informadas.",
+  },
+  {
+    n: "04",
+    titulo: "Durabilidad",
+    descripcion:
+      "Diseñar piezas para conservarse y repararse es una forma de valorar los materiales y su historia.",
+  },
+];
+---
+
+<Seccion
+  id="compromiso-sostenible"
+  etiqueta="NUESTROS PRINCIPIOS"
+  titulo="El lujo también es una responsabilidad."
+>
+  <div class="grid gap-10 md:grid-cols-[.8fr_1.2fr]">
+    <div>
+      <p class="font-cuerpo text-lg leading-relaxed text-texto-suave">
+        Creemos que la belleza debe ir acompañada de decisiones responsables. Estos principios
+        expresan el estándar al que aspira nuestro universo de marca. Las prácticas, certificaciones
+        y procedencias específicas deberán comunicarse únicamente cuando estén documentadas.
+      </p>
+      <Image
+        class="mt-8 aspect-[4/3] w-full object-cover"
+        src={detalleGema}
+        alt="Detalle de una gema y herramientas de joyería"
+        loading="lazy"
+      />
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2" data-revelar-cascada>
+      {principios.map((p) => (
+        <article class="border-t border-borde pt-5">
+          <span class="font-cuerpo text-sm tracking-widest text-acento">{p.n}</span>
+          <h3 class="mt-2 font-titulos text-2xl">{p.titulo}</h3>
+          <p class="mt-3 font-cuerpo leading-relaxed text-texto-suave">{p.descripcion}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</Seccion>

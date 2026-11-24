@@ -1,0 +1,55 @@
+---
+---
+
+<section class="px-4 sm:px-6" aria-label="Herramientas del catálogo">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 border-y border-borde py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-wrap items-center gap-3">
+      <label for="categoria-select" class="font-cuerpo text-sm text-texto-suave">
+        Categoría
+      </label>
+      <select id="categoria-select" class="form-control">
+        <option value="todos">Todas las piezas</option>
+        <option value="solitarios">Solitarios</option>
+        <option value="gargantillas">Gargantillas</option>
+        <option value="pendientes">Pendientes</option>
+        <option value="alta-joyeria">Alta joyería</option>
+      </select>
+    </div>
+    <div class="flex items-center gap-3">
+      <label for="orden-select" class="font-cuerpo text-sm text-texto-suave">
+        Ordenar
+      </label>
+      <select id="orden-select" class="form-control">
+        <option value="destacados">Selección destacada</option>
+        <option value="az">Nombre: A–Z</option>
+        <option value="za">Nombre: Z–A</option>
+      </select>
+    </div>
+    <p id="resultado-catalogo" class="font-cuerpo text-sm text-texto-suave" aria-live="polite">
+      4 piezas
+    </p>
+  </div>
+</section>
+<script>
+  const categoria = document.querySelector<HTMLSelectElement>("#categoria-select");
+  const orden = document.querySelector<HTMLSelectElement>("#orden-select");
+  const catalogo = document.querySelector<HTMLElement>("#lista-productos");
+  const contador = document.querySelector<HTMLElement>("#resultado-catalogo");
+  function actualizar() {
+    if (!catalogo) return;
+    const tarjetas = Array.from(catalogo.querySelectorAll<HTMLElement>("[data-categoria]"));
+    const visibles = tarjetas.filter(
+      (t) => categoria?.value === "todos" || t.dataset.categoria === categoria?.value,
+    );
+    tarjetas.forEach((t) => (t.hidden = !visibles.includes(t)));
+    const ordenadas = [...visibles].sort((a, b) => {
+      const n = (a.dataset.nombre || "").localeCompare(b.dataset.nombre || "");
+      return orden?.value === "az" ? n : orden?.value === "za" ? -n : 0;
+    });
+    ordenadas.forEach((t) => catalogo.append(t));
+    if (contador)
+      contador.textContent = `${visibles.length} ${visibles.length === 1 ? "pieza" : "piezas"}`;
+  }
+  categoria?.addEventListener("change", actualizar);
+  orden?.addEventListener("change", actualizar);
+</script>

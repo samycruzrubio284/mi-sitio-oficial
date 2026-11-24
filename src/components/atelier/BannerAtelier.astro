@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import banner from "../../assets/atelier-banner.jpg";
+---
+
+<section id="banner-atelier" class="editorial-hero">
+  <div class="editorial-hero__image">
+    <Image
+      src={banner}
+      alt="Detalle de un taller de alta joyería"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="editorial-hero__content" data-revelar>
+    <p class="eyebrow">EL OFICIO · LA INSPIRACIÓN · EL LEGADO</p>
+    <h1 class="font-titulos text-5xl leading-tight sm:text-6xl md:text-7xl">
+      El Atelier <span class="text-acento">&amp; Herencia.</span>
+    </h1>
+    <p class="mt-4 font-citas text-3xl text-acento sm:text-4xl">
+      Donde la tradición se convierte en arte.
+    </p>
+    <p class="mt-6 max-w-xl font-cuerpo text-lg leading-relaxed text-texto-suave">
+      Descubra el universo creativo detrás de cada pieza: inspiración, oficio y detalles concebidos
+      para trascender.
+    </p>
+  </div>
+</section>

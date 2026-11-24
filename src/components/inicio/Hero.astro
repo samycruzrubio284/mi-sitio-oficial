@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import heroJoya from "../../assets/inicio-hero-joya.jpg";
+---
+
+<section id="hero" class="home-hero">
+  <div class="home-hero__copy" data-revelar>
+    <p class="eyebrow">ALTA JOYERÍA · BELLEZA ATEMPORAL</p>
+    <h1 class="mt-5 font-titulos text-5xl leading-[1.05] sm:text-6xl md:text-7xl">
+      ÉMERAUDE <span class="text-marca">&amp; CO.</span>
+    </h1>
+    <p class="mt-5 font-citas text-4xl text-marca sm:text-5xl">El arte de la eternidad.</p>
+    <p class="mt-7 max-w-xl font-cuerpo text-lg leading-relaxed text-texto-suave">
+      Hay momentos que merecen permanecer. Descubra piezas que unen sensibilidad, diseño y una
+      elegancia que trasciende el tiempo.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="/colecciones" class="button-primary">
+        Descubrir colecciones
+      </a>
+      <a href="/el-atelier-y-herencia" class="button-secondary">
+        Conocer el Atelier
+      </a>
+    </div>
+  </div>
+  <div class="home-hero__visual" data-revelar>
+    <Image
+      src={heroJoya}
+      alt="Joya de alta gama en una composición editorial"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <span class="home-hero__caption">Piezas que guardan historias.</span>
+  </div>
+</section>

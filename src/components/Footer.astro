@@ -1,0 +1,50 @@
+---
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-borde bg-acento text-fondo">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
+      <div>
+        <a href="/" class="font-titulos text-2xl tracking-[.12em]">
+          ÉMERAUDE <span class="text-marca">&amp; CO.</span>
+        </a>
+        <p class="mt-3 max-w-md font-cuerpo text-base leading-relaxed text-fondo/75">
+          Elegancia que permanece. Historias que trascienden.
+        </p>
+      </div>
+      <nav aria-label="Navegación del pie">
+        <ul class="flex flex-wrap gap-x-6 gap-y-3 font-cuerpo text-base">
+          <li>
+            <a class="footer-link" href="/colecciones">
+              Colecciones
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href="/el-atelier-y-herencia">
+              El Atelier
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href="/citas-privadas-y-boutiques">
+              Citas privadas
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mt-10 border-t border-fondo/20 pt-5">
+      <p class="font-cuerpo text-sm text-fondo/60">
+        © {anio} ÉMERAUDE &amp; CO. Proyecto demostrativo. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer-link {
+    color: rgb(250 248 245 / 0.8);
+  }
+  .footer-link:hover {
+    color: var(--color-marca);
+  }
+</style>

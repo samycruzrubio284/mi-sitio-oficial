@@ -1,0 +1,377 @@
+/*
+  Hoja de estilos global.
+  Aquí viven las decisiones de diseño (tokens): tipografías, colores y sombras.
+  Los componentes NO definen colores propios: usan las clases que salen de aquí
+  (bg-hueso, text-tinta, bg-acento, font-mono, shadow-duro...).
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales
+   Archivos en public/fonts/, copiados desde pack/fuentes/.
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Forum";
+  src: url("/fonts/Forum-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Imperial Script";
+  src: url("/fonts/ImperialScript-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño
+   Paleta de la marca (7 colores) y tipografías según el brief.
+   --------------------------------------------------------------- */
+
+@theme {
+  --color-*: initial;
+
+  --color-fondo: #faf8f5;
+  --color-superficie: #efebe4;
+  --color-texto: #1b2e24;
+  --color-texto-suave: #2e4738;
+  --color-acento: #2e4738;
+  --color-moka: #2e4738;
+  --color-borde: #2e4738;
+  --color-marca: #c5a059;
+  --color-marca-contraste: #1b2e24;
+
+  --font-titulos: "Forum", ui-serif, Georgia, serif;
+  --font-cuerpo: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-citas: "Imperial Script", cursive;
+  --font-sans: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  /* Forma: esquinas rectas, borde 1 px por defecto y sombra suave. */
+  --radius: 0px;
+
+  --shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+  --shadow-suave: 0 4px 12px rgb(0 0 0 / 0.12);
+
+  /* Ancho máximo del contenido. */
+  --max-width-7xl: 80rem;
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base (etiquetas HTML sin clases)
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    background-color: var(--color-fondo);
+    font-family: var(--font-sans);
+    color: var(--color-texto);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-titulos);
+  }
+
+  ::selection {
+    background-color: var(--color-marca);
+    color: var(--color-marca-contraste);
+  }
+
+  /* Foco visible para quien navega con teclado. No lo quites. */
+  :focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Estado inicial de las animaciones (ver src/scripts/animaciones.ts).
+     La clase "animar" solo existe si hay JavaScript y el usuario no pidió
+     menos movimiento; sin ella, todo se ve normal. */
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   4. Componentes editoriales de ÉMERAUDE & CO.
+   --------------------------------------------------------------- */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-cuerpo);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-texto-suave);
+  }
+  .button-primary,
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.35rem;
+    font-family: var(--font-cuerpo);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .button-primary {
+    background: var(--color-moka);
+    color: var(--color-fondo);
+    border: 1px solid var(--color-moka);
+  }
+  .button-primary:hover {
+    background: var(--color-acento);
+    color: var(--color-fondo);
+    border-color: var(--color-acento);
+  }
+  .button-secondary {
+    border: 1px solid var(--color-acento);
+    color: var(--color-texto);
+    background: transparent;
+  }
+  .button-secondary:hover {
+    background: var(--color-superficie);
+    border-color: var(--color-acento);
+  }
+  .home-hero {
+    display: grid;
+    min-height: calc(100svh - 5rem);
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 3rem;
+    max-width: 80rem;
+    margin: auto;
+    padding: 4rem 1.5rem 5rem;
+  }
+  .home-hero__visual {
+    position: relative;
+    min-height: 360px;
+    background: var(--color-superficie);
+  }
+  .home-hero__visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+  }
+  .home-hero__caption {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font: italic 1rem var(--font-cuerpo);
+  }
+  .editorial-hero,
+  .collection-hero,
+  .appointment-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 80rem;
+    margin: auto;
+    padding: 4rem 1.5rem 2rem;
+  }
+  .editorial-hero__image {
+    min-height: 260px;
+    background: var(--color-superficie);
+  }
+  .editorial-hero__image img,
+  .collection-hero > img,
+  .appointment-hero > img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+  }
+  .collection-hero > img,
+  .appointment-hero > img {
+    aspect-ratio: 4/3;
+    background: var(--color-superficie);
+  }
+  .image-frame {
+    background: var(--color-superficie);
+    padding: 1rem;
+  }
+  .image-frame img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .image-frame figcaption {
+    padding: 0.8rem 0.2rem 0.1rem;
+    font: italic 0.95rem var(--font-cuerpo);
+    color: var(--color-texto-suave);
+  }
+  .product-card {
+    min-width: 0;
+  }
+  .product-card__image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--color-superficie);
+  }
+  .product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .product-card__image:hover img {
+    transform: scale(1.045);
+  }
+  .product-card__image span {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font: 0.8rem var(--font-cuerpo);
+  }
+  .product-details {
+    border-top: 1px solid var(--color-borde);
+    padding-top: 0.7rem;
+  }
+  .product-details summary {
+    cursor: pointer;
+    color: var(--color-texto);
+    font: 0.95rem var(--font-cuerpo);
+  }
+  .invitation-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 72rem;
+    margin: auto;
+    background: var(--color-superficie);
+  }
+  .invitation-panel__image {
+    min-height: 260px;
+    background: var(--color-fondo);
+  }
+  .invitation-panel__image img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+  }
+  .invitation-panel__copy {
+    padding: 2.5rem 2rem;
+    align-self: center;
+  }
+  .form-control {
+    width: 100%;
+    margin-top: 0.45rem;
+    min-height: 2.9rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-acento);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font: 1rem var(--font-cuerpo);
+  }
+  textarea.form-control {
+    resize: vertical;
+  }
+  .appointment-form {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-acento);
+    background: var(--color-superficie);
+  }
+  .appointment-form label:not(.flex) {
+    display: block;
+    font: 1rem var(--font-cuerpo);
+    color: var(--color-texto);
+  }
+  .appointment-form button {
+    cursor: pointer;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+@media (min-width: 768px) {
+  .home-hero {
+    grid-template-columns: 1fr 0.9fr;
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+  }
+  .home-hero__visual,
+  .home-hero__visual img {
+    min-height: 560px;
+  }
+  .editorial-hero,
+  .collection-hero,
+  .appointment-hero {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+  .editorial-hero__image,
+  .editorial-hero__image img {
+    min-height: 440px;
+  }
+  .collection-hero > img,
+  .appointment-hero > img {
+    min-height: 420px;
+  }
+  .invitation-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+  .invitation-panel__image,
+  .invitation-panel__image img {
+    min-height: 390px;
+  }
+  .invitation-panel__copy {
+    padding: 3.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card__image img {
+    transition: none;
+  }
+}

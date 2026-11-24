@@ -1,0 +1,115 @@
+---
+// Ruta actual sin la barra final, para comparar con el href de cada enlace del menú.
+const rutaActual = Astro.url.pathname.replace(/\/$/, "") || "/";
+const esActual = (href: string) => href === rutaActual;
+
+const enlaces = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Colecciones", href: "/colecciones" },
+  { texto: "El Atelier & Herencia", href: "/el-atelier-y-herencia" },
+  { texto: "Citas privadas", href: "/citas-privadas-y-boutiques" },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-borde/70 bg-fondo/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <a
+      href="/"
+      class="font-titulos text-xl tracking-[.12em] text-texto"
+      aria-label="ÉMERAUDE & CO., inicio"
+    >
+      ÉMERAUDE <span class="text-marca">&amp; CO.</span>
+    </a>
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-6 font-cuerpo text-base">
+        {enlaces.map((e) => (
+          <li>
+            <a
+              href={e.href}
+              class="nav-link border-b border-transparent pb-1 aria-[current=page]:border-marca"
+              aria-current={esActual(e.href) ? "page" : undefined}
+            >
+              {e.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href="/citas-privadas-y-boutiques" class="button-primary hidden md:inline-flex">
+      Reservar una cita
+    </a>
+    <button
+      id="menu-toggle"
+      type="button"
+      class="button-secondary md:hidden"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+    >
+      Menú
+    </button>
+  </div>
+  <div
+    id="menu-movil"
+    class="fixed inset-0 z-40 hidden bg-texto px-6 pt-28 text-fondo"
+    aria-hidden="true"
+    inert
+  >
+    <nav aria-label="Navegación móvil">
+      <ul class="flex flex-col items-center gap-8 font-titulos text-2xl">
+        {enlaces.map((e) => (
+          <li>
+            <a
+              href={e.href}
+              class="mobile-link border-b border-transparent pb-1 aria-[current=page]:border-marca aria-[current=page]:text-marca"
+              aria-current={esActual(e.href) ? "page" : undefined}
+            >
+              {e.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 text-center">
+        <a href="/citas-privadas-y-boutiques" class="button-primary">
+          Reservar una cita
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+  const boton = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const menu = document.querySelector<HTMLElement>("#menu-movil");
+  const cerrar = () => {
+    menu?.classList.add("hidden");
+    menu?.setAttribute("aria-hidden", "true");
+    menu?.setAttribute("inert", "");
+    boton?.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  };
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    if (abierto) {
+      cerrar();
+    } else {
+      menu?.classList.remove("hidden");
+      menu?.setAttribute("aria-hidden", "false");
+      menu?.removeAttribute("inert");
+      boton?.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+  });
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", cerrar));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrar();
+  });
+</script>
+<style>
+  .nav-link {
+    color: var(--color-texto);
+    transition: color 0.2s;
+  }
+  .nav-link:hover,
+  .mobile-link:hover {
+    color: var(--color-marca);
+  }
+</style>

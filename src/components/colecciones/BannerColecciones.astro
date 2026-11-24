@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import banner from "../../assets/colecciones-banner.jpg";
+---
+
+<section class="collection-hero">
+  <div>
+    <p class="eyebrow">EL UNIVERSO ÉMERAUDE</p>
+    <h1 class="mt-4 font-titulos text-5xl sm:text-6xl md:text-7xl">
+      Nuestras <span class="text-acento">colecciones.</span>
+    </h1>
+    <p class="mt-4 font-citas text-3xl text-acento sm:text-4xl">
+      La elegancia tiene infinitas formas.
+    </p>
+    <p class="mt-6 max-w-xl font-cuerpo text-lg leading-relaxed text-texto-suave">
+      Piezas concebidas para celebrar momentos importantes y expresar una identidad propia.
+    </p>
+  </div>
+  <Image
+    src={banner}
+    alt="Selección editorial de joyas"
+    loading="eager"
+    fetchpriority="high"
+  />
+</section>

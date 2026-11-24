@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import invitacion from "../../assets/inicio-invitacion.jpg";
+---
+
+<section id="invitacion-colecciones" class="px-4 py-16 sm:px-6 md:py-24">
+  <div class="invitation-panel">
+    <div class="invitation-panel__image">
+      <Image
+        src={invitacion}
+        alt="Composición de joyería sobre fondo elegante"
+        loading="lazy"
+      />
+    </div>
+    <div class="invitation-panel__copy">
+      <p class="eyebrow">UNA ELECCIÓN PERSONAL</p>
+      <h2 class="mt-4 font-titulos text-3xl md:text-4xl">Una joya para cada historia.</h2>
+      <p class="mt-5 font-cuerpo text-lg leading-relaxed text-texto-suave">
+        Algunas piezas celebran nuevos comienzos. Otras conservan promesas y recuerdos. Encuentre
+        una creación que refleje aquello que desea llevar siempre consigo.
+      </p>
+      <a href="/colecciones" class="button-primary mt-8">
+        Encontrar mi pieza
+      </a>
+    </div>
+  </div>
+</section>

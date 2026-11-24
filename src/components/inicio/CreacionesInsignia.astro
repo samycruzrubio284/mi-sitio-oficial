@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import Seccion from "../ui/Seccion.astro";
+import anillo from "../../assets/joya-anillo-solitaire.jpg";
+import collier from "../../assets/joya-collier-heritage.jpg";
+import pendientes from "../../assets/joya-pendientes-lumiere.jpg";
+import pulsera from "../../assets/joya-bracelet-royal.jpg";
+const creaciones = [
+  {
+    titulo: "Solitaire Émeraude",
+    lema: "La belleza de un instante eterno.",
+    imagen: anillo,
+    alt: "Anillo solitario con gema verde",
+  },
+  {
+    titulo: "Collier Héritage",
+    lema: "Un legado que trasciende generaciones.",
+    imagen: collier,
+    alt: "Collar fino de alta joyería",
+  },
+  {
+    titulo: "Pendientes Lumière",
+    lema: "Destellos de elegancia en cada movimiento.",
+    imagen: pendientes,
+    alt: "Pendientes elegantes con piedras preciosas",
+  },
+  {
+    titulo: "Bracelet Royal",
+    lema: "El equilibrio entre arte y sofisticación.",
+    imagen: pulsera,
+    alt: "Pulsera de oro y gemas",
+  },
+];
+---
+
+<Seccion
+  id="creaciones-insignia"
+  etiqueta="SELECCIÓN DESTACADA"
+  titulo="Joyas que cuentan historias."
+>
+  <p class="mx-auto max-w-2xl text-center font-cuerpo text-lg text-texto-suave" data-revelar>
+    Una selección de piezas para acompañar momentos extraordinarios.
+  </p>
+  <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-revelar-cascada>
+    {creaciones.map((c) => (
+      <li class="product-card">
+        <a href="/colecciones" class="group block">
+          <div class="product-card__image">
+            <Image src={c.imagen} alt={c.alt} loading="lazy" />
+            <span>Explorar pieza ↗</span>
+          </div>
+          <div class="pt-4">
+            <h3 class="font-titulos text-xl">{c.titulo}</h3>
+            <p class="mt-1 font-citas text-lg text-acento">{c.lema}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-10 text-center">
+    <a href="/colecciones" class="button-secondary">
+      Ver todas las colecciones
+    </a>
+  </div>
+</Seccion>
