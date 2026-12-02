@@ -3,6 +3,17 @@ import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import boutique from "../assets/citas-boutique.jpg";
 import asesoria from "../assets/citas-asesoria.jpg";
+
+const whatsappUrl =
+  "https://wa.me/593978905174?text=" +
+  encodeURIComponent(
+    "Hola ÉMERAUDE & CO., quiero solicitar asesoría personalizada sobre una joya.",
+  );
+const correoUrl =
+  "mailto:samycruzrubio@gmail.com?subject=" +
+  encodeURIComponent("Solicitud de cita privada — ÉMERAUDE & CO.");
+const instagramUrl =
+  "https://www.instagram.com/samycruz_rubio?dmpr=MWVpcG40c3F3MTk1eQ%3D%3D&utm_source=qr";
 ---
 
 <Layout
@@ -19,6 +30,17 @@ import asesoria from "../assets/citas-asesoria.jpg";
         Cada elección tiene una historia. Cuéntenos qué está buscando y preparemos una experiencia
         de asesoría pensada para usted.
       </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary">
+          Consultar por WhatsApp
+        </a>
+        <a href={correoUrl} class="button-secondary">
+          Escribir por correo
+        </a>
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="button-secondary">
+          Instagram
+        </a>
+      </div>
     </div>
     <Image
       src={boutique}
@@ -33,9 +55,8 @@ import asesoria from "../assets/citas-asesoria.jpg";
         <p class="eyebrow">ESTAMOS PARA ACOMPAÑARLE</p>
         <h2 class="mt-3 font-titulos text-3xl">Hablemos de esa pieza especial.</h2>
         <p class="mt-5 font-cuerpo text-lg leading-relaxed text-texto-suave">
-          Complete el formulario y déjenos sus preferencias. Este formulario es una demostración de
-          interfaz; para recibir solicitudes reales será necesario conectarlo a un correo o servicio
-          de formularios autorizado por la marca.
+          Complete el formulario o escríbanos directamente por WhatsApp (0978905174), correo
+          (samycruzrubio@gmail.com) o Instagram para coordinar su asesoría.
         </p>
         <Image
           class="mt-8 aspect-[4/3] w-full object-cover"
@@ -111,13 +132,13 @@ import asesoria from "../assets/citas-asesoria.jpg";
               <input class="mt-1" type="checkbox" id="privacidad" required />
               <span>
                 Confirmo que los datos ingresados se utilizarán únicamente para gestionar esta
-                solicitud de demostración. *
+                solicitud de cita y asesoría. *
               </span>
             </label>
           </div>
         </div>
         <button class="button-primary mt-7" type="submit">
-          Validar solicitud
+          Preparar solicitud por correo
         </button>
         <p
           id="estado-formulario"
@@ -150,10 +171,31 @@ import asesoria from "../assets/citas-asesoria.jpg";
         if (estado) estado.textContent = "Revise los campos obligatorios antes de continuar.";
         return;
       }
-      if (estado)
+      const data = new FormData(form);
+      const nombreVal = String(data.get("nombre") || "");
+      const correoVal = String(data.get("correo") || "");
+      const telVal = String(data.get("telefono") || "");
+      const fechaVal = String(data.get("fecha") || "");
+      const motivoVal = String(data.get("motivo") || "");
+      const mensajeVal = String(data.get("mensaje") || "");
+      const cuerpo = [
+        `Nombre: ${nombreVal}`,
+        `Correo: ${correoVal}`,
+        telVal ? `Teléfono: ${telVal}` : null,
+        `Fecha preferida: ${fechaVal}`,
+        `Motivo: ${motivoVal}`,
+        mensajeVal ? `Mensaje: ${mensajeVal}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const mailtoHref = `mailto:samycruzrubio@gmail.com?subject=${encodeURIComponent(
+        `Solicitud de cita — ${nombreVal}`,
+      )}&body=${encodeURIComponent(cuerpo)}`;
+      if (estado) {
         estado.textContent =
-          "Formulario validado correctamente. Esta demostración todavía no envía los datos: falta conectar un canal oficial de recepción.";
-      form.reset();
+          "Abriendo tu correo hacia samycruzrubio@gmail.com con los datos de la solicitud...";
+      }
+      window.location.href = mailtoHref;
     });
   </script>
 </Layout>

@@ -1,10 +1,20 @@
 ---
 const anio = new Date().getFullYear();
+const whatsappUrl =
+  "https://wa.me/593978905174?text=" +
+  encodeURIComponent(
+    "Hola ÉMERAUDE & CO., quiero solicitar asesoría personalizada sobre una joya.",
+  );
+const correoUrl =
+  "mailto:samycruzrubio@gmail.com?subject=" +
+  encodeURIComponent("Consulta y cita — ÉMERAUDE & CO.");
+const instagramUrl =
+  "https://www.instagram.com/samycruz_rubio?dmpr=MWVpcG40c3F3MTk1eQ%3D%3D&utm_source=qr";
 ---
 
 <footer class="border-t border-borde bg-acento text-fondo">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-    <div class="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
+    <div class="grid gap-10 md:grid-cols-[1fr_auto_auto] md:items-start">
       <div>
         <a href="/" class="font-titulos text-2xl tracking-[.12em]">
           ÉMERAUDE <span class="text-marca">&amp; CO.</span>
@@ -32,10 +42,30 @@ const anio = new Date().getFullYear();
           </li>
         </ul>
       </nav>
+      <div aria-label="Contacto directo y redes">
+        <p class="font-cuerpo text-xs tracking-widest text-marca uppercase">Contacto directo</p>
+        <ul class="mt-2 flex flex-col gap-2 font-cuerpo text-base">
+          <li>
+            <a class="footer-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              WhatsApp · 0978905174
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href={correoUrl}>
+              samycruzrubio@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="footer-link" href={instagramUrl} target="_blank" rel="noopener noreferrer">
+              Instagram · @samycruz_rubio
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
     <div class="mt-10 border-t border-fondo/20 pt-5">
       <p class="font-cuerpo text-sm text-fondo/60">
-        © {anio} ÉMERAUDE &amp; CO. Proyecto demostrativo. Todos los derechos reservados.
+        © {anio} ÉMERAUDE &amp; CO. Todos los derechos reservados.
       </p>
     </div>
   </div>

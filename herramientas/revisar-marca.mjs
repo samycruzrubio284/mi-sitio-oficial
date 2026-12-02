@@ -18,7 +18,9 @@ function archivos(dir, exts) {
 }
 const leer = (ruta) => readFileSync(join(raiz, ruta), "utf8");
 function comprobar(descripcion, condicion, detalle = "") {
-  (condicion ? ok : problemas).push(condicion ? descripcion : `${descripcion}${detalle ? ` → ${detalle}` : ""}`);
+  (condicion ? ok : problemas).push(
+    condicion ? descripcion : `${descripcion}${detalle ? ` → ${detalle}` : ""}`,
+  );
 }
 
 // 1. Paleta de la marca (7 colores) en global.css
@@ -40,7 +42,11 @@ for (const [nombre, hex] of Object.entries(paleta)) {
 
 // 2. Tipografías de la marca
 for (const fuente of ["Forum", "Cormorant Garamond", "Imperial Script"]) {
-  comprobar(`Tipografía ${fuente} declarada`, css.includes(fuente.toLowerCase()), "falta @font-face");
+  comprobar(
+    `Tipografía ${fuente} declarada`,
+    css.includes(fuente.toLowerCase()),
+    "falta @font-face",
+  );
 }
 for (const archivo of [
   "Forum-Regular.ttf",
@@ -48,7 +54,11 @@ for (const archivo of [
   "CormorantGaramond-Regular.ttf",
   "CormorantGaramond-SemiBold.ttf",
 ]) {
-  comprobar(`Archivo public/fonts/${archivo}`, existsSync(join(raiz, "public/fonts", archivo)), "no existe");
+  comprobar(
+    `Archivo public/fonts/${archivo}`,
+    existsSync(join(raiz, "public/fonts", archivo)),
+    "no existe",
+  );
 }
 
 // 3. Reglas de código en src/
@@ -57,15 +67,25 @@ for (const ruta of astro) {
   const texto = readFileSync(ruta, "utf8");
   const rel = ruta.replace(raiz + "/", "");
   if (/<img[\s>]/.test(texto)) problemas.push(`${rel}: usa <img>; usa <Image /> de astro:assets`);
-  if (/<Image[^>]*\s(width|height)=/.test(texto)) problemas.push(`${rel}: <Image /> no debe llevar width ni height`);
-  if (/https?:\/\/(fonts\.googleapis|cdn|unpkg)/.test(texto)) problemas.push(`${rel}: usa recursos externos`);
-  if (/Plantilla lista|Mi sitio|lorem ipsum/i.test(texto)) problemas.push(`${rel}: quedan textos de la plantilla`);
+  if (/<Image[^>]*\s(width|height)=/.test(texto))
+    problemas.push(`${rel}: <Image /> no debe llevar width ni height`);
+  if (/https?:\/\/(fonts\.googleapis|cdn|unpkg)/.test(texto))
+    problemas.push(`${rel}: usa recursos externos`);
+  if (/Plantilla lista|Mi sitio|lorem ipsum/i.test(texto))
+    problemas.push(`${rel}: quedan textos de la plantilla`);
 }
-comprobar("Sin <img> ni textos de plantilla en src/", !problemas.some((p) => p.includes("<img>") || p.includes("plantilla")));
+comprobar(
+  "Sin <img> ni textos de plantilla en src/",
+  !problemas.some((p) => p.includes("<img>") || p.includes("plantilla")),
+);
 
 // 4. Menú: marca la página actual
 const header = leer("src/components/Header.astro");
-comprobar("Menú marca la página actual (aria-current)", header.includes("aria-current"), "agrega aria-current=\"page\" al enlace activo");
+comprobar(
+  "Menú marca la página actual (aria-current)",
+  header.includes("aria-current"),
+  'agrega aria-current="page" al enlace activo',
+);
 
 // 5. Las cuatro páginas con su título de pestaña
 const titulos = {
@@ -75,7 +95,11 @@ const titulos = {
   "src/pages/citas-privadas-y-boutiques.astro": "Citas Privadas & Boutiques | ÉMERAUDE & CO.",
 };
 for (const [ruta, titulo] of Object.entries(titulos)) {
-  comprobar(`Título de pestaña: ${titulo}`, existsSync(join(raiz, ruta)) && leer(ruta).includes(titulo), `revisa ${ruta}`);
+  comprobar(
+    `Título de pestaña: ${titulo}`,
+    existsSync(join(raiz, ruta)) && leer(ruta).includes(titulo),
+    `revisa ${ruta}`,
+  );
 }
 
 // 6. Imágenes en src/assets/

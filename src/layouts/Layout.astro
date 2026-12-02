@@ -17,6 +17,9 @@ const {
   title,
   description = "ÉMERAUDE & CO. — Alta joyería, diseño y piezas que cuentan historias.",
 } = Astro.props;
+
+const urlPagina = new URL(Astro.url.pathname, Astro.site).href;
+const imagenOG = new URL("/og.jpg", Astro.site).href;
 ---
 
 <!doctype html>
@@ -27,6 +30,18 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="ÉMERAUDE & CO." />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ÉMERAUDE & CO." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:image" content={imagenOG} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="preload"
       href="/fonts/SpaceGrotesk-Variable.woff2"
